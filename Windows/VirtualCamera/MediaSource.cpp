@@ -1,6 +1,3 @@
-// Defines the MF_DEVICESTREAM_* attribute GUIDs in this file, in case mfuuid.lib lacks the newer ones.
-#include <initguid.h>
-
 #include "MediaSource.h"
 
 #include <algorithm>

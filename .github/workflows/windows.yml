@@ -31,7 +31,7 @@ jobs:
         shell: pwsh
         working-directory: Windows
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Configure
         run: cmake -S . -B build -A ${{ matrix.arch }}
@@ -51,7 +51,7 @@ jobs:
           Get-ChildItem $out -Recurse | Format-Table FullName, Length
 
       - name: Upload app
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: StageCam-windows-${{ matrix.arch }}
           path: |
