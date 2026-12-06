@@ -77,7 +77,7 @@ bool Compositor::CreateDevice() {
         !make(CLSID_D2D1GaussianBlur, bgBlur_) || !make(CLSID_D2D1Crop, bgCrop_) ||
         !make(CLSID_D2D1Scale, maskScale_) || !make(CLSID_D2D1Border, maskBorder_) ||
         !make(CLSID_D2D1GaussianBlur, maskBlur_) || !make(CLSID_D2D1Crop, maskCrop_) ||
-        !make(CLSID_D2D1AlphaMask, alphaMask_)) {
+        !make(CLSID_D2D1Composite, alphaMask_)) {
         return false;
     }
 
@@ -92,6 +92,8 @@ bool Compositor::CreateDevice() {
     maskBorder_->SetInputEffect(0, maskScale_.Get());
     maskBlur_->SetInputEffect(0, maskBorder_.Get());
     maskCrop_->SetInputEffect(0, maskBlur_.Get());
+    // Composite in DESTINATION_IN mode keeps input 0 (the camera) where input 1 (the mask) is opaque.
+    alphaMask_->SetValue(D2D1_COMPOSITE_PROP_MODE, D2D1_COMPOSITE_MODE_DESTINATION_IN);
     alphaMask_->SetInputEffect(1, maskCrop_.Get());
     maskBorder_->SetValue(D2D1_BORDER_PROP_EDGE_MODE_X, D2D1_BORDER_EDGE_MODE_CLAMP);
     maskBorder_->SetValue(D2D1_BORDER_PROP_EDGE_MODE_Y, D2D1_BORDER_EDGE_MODE_CLAMP);

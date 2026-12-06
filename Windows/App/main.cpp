@@ -247,7 +247,7 @@ HWND App::Make(const wchar_t* cls, const wchar_t* text, DWORD style, int id, DWO
 }
 
 HWND App::Slider(int id, int lo, int hi) {
-    HWND h = Make(TRACKBAR_CLASSW, L"", TBS_HORIZONTAL | TBS_NOTICKS | WS_TABSTOP, id);
+    HWND h = Make(TRACKBAR_CLASSW, L"", TBS_HORZ | TBS_NOTICKS | WS_TABSTOP, id);
     SendMessageW(h, TBM_SETRANGEMIN, FALSE, lo);
     SendMessageW(h, TBM_SETRANGEMAX, TRUE, hi);
     return h;

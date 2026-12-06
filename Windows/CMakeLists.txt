@@ -72,7 +72,7 @@ add_library(StageCamSource SHARED
     VirtualCamera/FrameSource.h
     VirtualCamera/StageCamSource.def
     Shared/StageCamShared.h)
-target_link_libraries(StageCamSource PRIVATE mfplat mfuuid gdi32 advapi32)
+target_link_libraries(StageCamSource PRIVATE mfplat mfuuid gdi32 advapi32 runtimeobject)
 
 # ---------------------------------------------------------------------------------------------
 # StageCam.exe — capture, segmentation, compositing, preview and controls
