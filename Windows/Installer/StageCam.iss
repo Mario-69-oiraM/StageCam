@@ -102,7 +102,7 @@ begin
     ResultCode := -1;
   if ResultCode <> 0 then
     SuppressibleMsgBox('StageCam was installed, but its camera could not be set up (error 0x' +
-      IntToHex(ResultCode, 8) + ').' + #13#10#13#10 +
+      Format('%.8x', [ResultCode]) + ').' + #13#10#13#10 +
       'Open StageCam and click Install to try again. If it keeps failing, restart Windows first.',
       mbError, MB_OK, IDOK);
 end;
