@@ -50,6 +50,26 @@ jobs:
           if ($missing) { throw "Missing from build output: $($missing -join ', ')" }
           Get-ChildItem $out -Recurse | Format-Table FullName, Length
 
+      - name: Build installer
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup --no-progress -y
+            if ($LASTEXITCODE -ne 0) { throw "Couldn't install Inno Setup" }
+          }
+          $version = (Select-String -Path CMakeLists.txt -Pattern 'project\(StageCam VERSION ([0-9.]+)').Matches[0].Groups[1].Value
+          $arch = "${{ matrix.arch }}".ToLower()
+          & $iscc /Qp "/DArch=$arch" "/DAppVersion=$version" Installer\StageCam.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed ($LASTEXITCODE)" }
+          Get-ChildItem build\installer
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v5
+        with:
+          name: StageCam-Setup-${{ matrix.arch }}
+          path: Windows/build/installer/*.exe
+          if-no-files-found: error
+
       - name: Upload app
         uses: actions/upload-artifact@v5
         with:

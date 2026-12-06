@@ -61,7 +61,26 @@ You can also open the folder in Visual Studio (*File → Open → Folder*) and b
 
 `.github/workflows/windows.yml` builds x64 and ARM64 on every push or pull request that touches `Windows/`, and can be run by hand from the **Actions** tab. Each run checks that all the files above were produced and uploads them as `StageCam-windows-x64` and `StageCam-windows-ARM64` artifacts. These builds are unsigned, so SmartScreen will warn when you first run them.
 
+## Setup program
+
+The easiest way to install is `StageCam-<version>-Setup-x64.exe`, or `-arm64.exe` on Arm PCs. GitHub Actions builds both: they're the **StageCam-Setup-x64** and **StageCam-Setup-ARM64** artifacts of each run. The setup program:
+
+* installs StageCam into `C:\Program Files\StageCam\` and registers the StageCam camera, so you don't need the app's **Install** button;
+* adds StageCam to the Start menu, with optional desktop and start-at-sign-in shortcuts;
+* closes a running StageCam before upgrading it;
+* removes the camera again when you uninstall from *Settings → Apps*. Your settings in `%APPDATA%\StageCam` are kept.
+
+It needs Windows 11 and administrator approval. To build it yourself, install [Inno Setup 6.3+](https://jrsoftware.org/isinfo.php), build the app as above, then run:
+
+```powershell
+iscc /DArch=x64 Installer\StageCam.iss      # or /DArch=arm64
+```
+
+The installer is written to `build\installer\`. It isn't code-signed, so SmartScreen warns on first run: click **More info → Run anyway**.
+
 ## Install and use
+
+If you used the setup program, start StageCam from the Start menu and skip step 3.
 
 1. Run `build\Release\StageCam.exe`.
 2. If Windows asks, allow camera access: *Settings → Privacy & security → Camera*, with **Let desktop apps access your camera** turned on.
@@ -143,4 +162,5 @@ App/PreviewView.*                  The live preview: drag, scroll and double-cli
 App/VirtualCameraSink.*            Writes frames into the camera's shared memory
 App/VirtualCameraInstaller.*       Elevated install / remove of the camera
 App/Settings.*                     Saved settings and layout presets
+Installer/StageCam.iss             Inno Setup script for the setup program
 ```

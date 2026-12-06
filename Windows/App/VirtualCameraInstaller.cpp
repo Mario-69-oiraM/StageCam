@@ -35,6 +35,14 @@ std::wstring InstallDirectory() {
 
 std::wstring InstalledDllPath() { return InstallDirectory() + L"\\" + StageCam::kSourceDllName; }
 
+// True when StageCam itself was installed (by the setup program) into the camera's folder, so the
+// DLL next to the exe is already the one the Frame Server loads and belongs to the setup program.
+bool RunningFromInstallDirectory() {
+    const std::wstring exeDir = ExeDirectory();
+    const std::wstring installDir = InstallDirectory() + L"\\";
+    return CompareStringOrdinal(exeDir.c_str(), -1, installDir.c_str(), -1, TRUE) == CSTR_EQUAL;
+}
+
 // MFCreateVirtualCamera only exists on Windows 11, so it's looked up at run time.
 using CreateVirtualCameraFn = decltype(&::MFCreateVirtualCamera);
 
@@ -82,9 +90,11 @@ HRESULT Install() {
 
     const std::wstring dir = InstallDirectory();
     const std::wstring target = InstalledDllPath();
-    CreateDirectoryW(dir.c_str(), nullptr);
-    MoveAside(target);
-    if (!CopyFileW(source.c_str(), target.c_str(), FALSE)) return HRESULT_FROM_WIN32(GetLastError());
+    if (!RunningFromInstallDirectory()) {
+        CreateDirectoryW(dir.c_str(), nullptr);
+        MoveAside(target);
+        if (!CopyFileW(source.c_str(), target.c_str(), FALSE)) return HRESULT_FROM_WIN32(GetLastError());
+    }
 
     HRESULT hr = CallDllExport(target, "DllRegisterServer");
     if (FAILED(hr)) return hr;
@@ -111,9 +121,13 @@ HRESULT Uninstall() {
     const std::wstring dll = InstalledDllPath();
     if (GetFileAttributesW(dll.c_str()) != INVALID_FILE_ATTRIBUTES) {
         CallDllExport(dll, "DllUnregisterServer");
-        MoveAside(dll);
+        // When the setup program installed StageCam here, the DLL is its file: leave it for
+        // Reinstall, and for the uninstaller to delete.
+        if (!RunningFromInstallDirectory()) {
+            MoveAside(dll);
+            RemoveDirectoryW(InstallDirectory().c_str());  // only succeeds once it's empty
+        }
     }
-    RemoveDirectoryW(InstallDirectory().c_str());  // only succeeds once it's empty
     return hr;
 }
 
