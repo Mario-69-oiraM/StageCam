@@ -1,0 +1,6 @@
+// Edit these two values before running `xcodegen generate`.
+// Your 10-character Team ID: developer.apple.com → Account → Membership details.
+DEVELOPMENT_TEAM = VK2P7ZX9HN
+// A reverse-DNS prefix you own. The app becomes <prefix>.StageCam and the
+// camera extension <prefix>.StageCam.CameraExtension.
+BUNDLE_ID_PREFIX = au.id.nel

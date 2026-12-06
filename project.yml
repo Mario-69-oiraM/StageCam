@@ -1,0 +1,60 @@
+name: StageCam
+options:
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+configFiles:
+  Debug: Config.xcconfig
+  Release: Config.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_HARDENED_RUNTIME: YES
+    MARKETING_VERSION: "0.1.0"
+    # Bump this every time you change the extension, or macOS keeps running the old one.
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  StageCam:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_NAME: StageCam
+        PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID_PREFIX).StageCam
+        INFOPLIST_FILE: Support/App-Info.plist
+        CODE_SIGN_ENTITLEMENTS: Support/StageCam.entitlements
+    dependencies:
+      - target: StageCamExtension
+        embed: true
+        codeSign: true
+    scheme:
+      postActions:
+        # Runs after code signing (a build-phase script would copy an unsigned app).
+        # System extensions only activate from an app inside /Applications.
+        - name: Copy to /Applications
+          settingsTarget: StageCam
+          script: |
+            if [ "${CONFIGURATION}" = "Debug" ]; then
+              rm -rf "/Applications/StageCam.app"
+              ditto "${BUILT_PRODUCTS_DIR}/StageCam.app" "/Applications/StageCam.app"
+              echo "Copied StageCam.app to /Applications"
+            fi
+  StageCamExtension:
+    type: system-extension
+    platform: macOS
+    sources:
+      - path: Extension
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID_PREFIX).StageCam.CameraExtension
+        PRODUCT_NAME: $(PRODUCT_BUNDLE_IDENTIFIER)
+        INFOPLIST_FILE: Support/Extension-Info.plist
+        CODE_SIGN_ENTITLEMENTS: Support/StageCamExtension.entitlements
+        SKIP_INSTALL: YES

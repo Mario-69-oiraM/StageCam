@@ -1,0 +1,11 @@
+# Xcode / macOS
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.DS_Store
+
+# Windows (CMake)
+Windows/build/
+Windows/out/
+.vs/
