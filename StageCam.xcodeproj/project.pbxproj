@@ -19,6 +19,7 @@
 		86994AC34861E2C620E83280 /* StageCamConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 014F5340326FFDD72A29E0A4 /* StageCamConfig.swift */; };
 		8AB76AC8789C3CC86DB78997 /* CameraCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D2F4D190B17E0AF0FF602D3 /* CameraCapture.swift */; };
 		977C5B5341F6F0FEB833FB38 /* PreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E0C45313857AB44AC51BD9D /* PreviewView.swift */; };
+		9E3EB0FCA9DF74C5247464F5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0C3920EF870BA6603510A488 /* Assets.xcassets */; };
 		A047B4DBAC8F454402405437 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21984AC9B9457547BD075A40 /* main.swift */; };
 		B8C80AD8D12A4AB14BA6ECEC /* StageCamApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55A0F78771E577B98241710A /* StageCamApp.swift */; };
 		BA4F6C542251533A23991104 /* Pipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 965C76DA001995B39BEB46EF /* Pipeline.swift */; };
@@ -54,6 +55,7 @@
 /* Begin PBXFileReference section */
 		014F5340326FFDD72A29E0A4 /* StageCamConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StageCamConfig.swift; sourceTree = "<group>"; };
 		0AD4130357CF31A84C47F0D8 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		0C3920EF870BA6603510A488 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		0E700D1BB67DD3210EA69FC1 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		106D51C368A0D14A11B92B9A /* StageCamExtension.systemextension */ = {isa = PBXFileReference; explicitFileType = "wrapper.system-extension"; includeInIndex = 0; path = StageCamExtension.systemextension; sourceTree = BUILT_PRODUCTS_DIR; };
 		1E0C45313857AB44AC51BD9D /* PreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewView.swift; sourceTree = "<group>"; };
@@ -70,7 +72,7 @@
 		E1184B7D6C759257ECB1C38B /* PersonSegmenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonSegmenter.swift; sourceTree = "<group>"; };
 		F16D1C9B016C0F5F4564A508 /* Compositor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Compositor.swift; sourceTree = "<group>"; };
 		F3CDB7B11317ECEB28E2C4F0 /* ScreenCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenCapture.swift; sourceTree = "<group>"; };
-		"TEMP_24E81FFF-99E9-4B1C-8884-3F39A92F73E8" /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
+		"TEMP_24B8BD31-3A3E-44DB-8263-A4FCB2C28850" /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -109,8 +111,17 @@
 				5216ED4297BF572ACA0F6605 /* App */,
 				40C6669C17A209136A4E20AE /* Extension */,
 				E3860DA8BC05F7C1240C5660 /* Shared */,
+				BA41EC85BCB3F56D3BF50652 /* Support */,
 				F04787A7B8801FBAFDB47772 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		BA41EC85BCB3F56D3BF50652 /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				0C3920EF870BA6603510A488 /* Assets.xcassets */,
+			);
+			path = Support;
 			sourceTree = "<group>";
 		};
 		E3860DA8BC05F7C1240C5660 /* Shared */ = {
@@ -130,10 +141,10 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		"TEMP_4E863467-A62D-49CB-811C-5F798FA3C200" /* StageCam */ = {
+		"TEMP_A955AB24-D4EA-4668-AFDC-242AD20F11B9" /* StageCam */ = {
 			isa = PBXGroup;
 			children = (
-				"TEMP_24E81FFF-99E9-4B1C-8884-3F39A92F73E8" /* Config.xcconfig */,
+				"TEMP_24B8BD31-3A3E-44DB-8263-A4FCB2C28850" /* Config.xcconfig */,
 			);
 			path = StageCam;
 			sourceTree = "<group>";
@@ -146,6 +157,7 @@
 			buildConfigurationList = CE773B72DA0D6070C27FF910 /* Build configuration list for PBXNativeTarget "StageCam" */;
 			buildPhases = (
 				6EBBF9C862E73470F2EFF68A /* Sources */,
+				30CD6173CC2118D3A922809E /* Resources */,
 				9E355540B7F4A4288F9B2732 /* Embed System Extensions */,
 			);
 			buildRules = (
@@ -216,6 +228,17 @@
 		};
 /* End PBXProject section */
 
+/* Begin PBXResourcesBuildPhase section */
+		30CD6173CC2118D3A922809E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9E3EB0FCA9DF74C5247464F5 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		6EBBF9C862E73470F2EFF68A /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -278,7 +301,7 @@
 		};
 		1043A2C764C2617F1A2E7224 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_24E81FFF-99E9-4B1C-8884-3F39A92F73E8" /* Config.xcconfig */;
+			baseConfigurationReference = "TEMP_24B8BD31-3A3E-44DB-8263-A4FCB2C28850" /* Config.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -340,7 +363,7 @@
 		};
 		5DD1721FD3F709B8CCCE522A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_24E81FFF-99E9-4B1C-8884-3F39A92F73E8" /* Config.xcconfig */;
+			baseConfigurationReference = "TEMP_24B8BD31-3A3E-44DB-8263-A4FCB2C28850" /* Config.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
