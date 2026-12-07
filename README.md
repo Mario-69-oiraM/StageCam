@@ -110,8 +110,8 @@ See [Windows/README.md](Windows/README.md) to build and install it.
 
 ## Contributing
 
-Contributions are welcome through pull requests. See [CONTRIBUTING.md](CONTRIBUTING.md).
+This repository is private. Invited collaborators send every change as a pull request; nobody pushes to `main` directly. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-StageCam is open source under the [MIT License](LICENSE). You are free to use, copy, clone, fork, modify, share and distribute it, including for commercial use, as long as you keep the copyright and license notice.
+StageCam is proprietary software. All rights reserved. It is **not** open source. You may not use, copy, clone, fork, modify or distribute it without written permission from the copyright holder. See [LICENSE](LICENSE) for the full terms.
