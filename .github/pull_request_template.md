@@ -12,4 +12,4 @@
 
 - [ ] This pull request is about one topic.
 - [ ] I read [CONTRIBUTING.md](../CONTRIBUTING.md).
-- [ ] I agree that my contribution is licensed under the [MIT License](../LICENSE).
+- [ ] I agree to the [StageCam license](../LICENSE), including the assignment of my contribution to the copyright holder.

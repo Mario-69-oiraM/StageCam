@@ -1,16 +1,33 @@
-MIT License
+StageCam Proprietary License
 
-Copyright (c) 2026 The StageCam authors
+Copyright (c) 2026 MarioNel (GitHub: Mario-69-oiraM). All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+This software, including its source code, object code, documentation, icons
+and other files in this repository (the "Software"), is confidential and
+proprietary. It is not open source.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. No license is granted. You may not use, copy, clone, fork, modify, merge,
+   publish, distribute, sublicense, sell or create derivative works of the
+   Software, in whole or in part, except with the prior written permission of
+   the copyright holder.
+
+2. Authorized collaborators. A person the copyright holder has given access to
+   this repository may view, build and modify the Software only to develop and
+   test it for the copyright holder, and only for as long as that access lasts.
+   This permission ends automatically when access is removed.
+
+3. Confidentiality. You must keep the Software confidential and must not share
+   it, or any part of it, with any third party.
+
+4. Contributions. All changes are submitted as pull requests to this
+   repository. By submitting a contribution, you assign to the copyright
+   holder all rights, title and interest in that contribution, and you confirm
+   that you have the right to do so.
+
+5. Third-party components. Third-party components that the Software downloads
+   or uses (for example ONNX Runtime, DirectML and the MediaPipe selfie
+   segmentation model) remain under their own licenses. This license does not
+   change those terms.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
