@@ -107,3 +107,11 @@ The Windows version is in [`Windows/`](Windows/README.md). It has the same featu
 * **Compositing**: Direct2D effects on Direct3D 11.
 
 See [Windows/README.md](Windows/README.md) to build and install it.
+
+## Contributing
+
+Contributions are welcome through pull requests. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+StageCam is open source under the [MIT License](LICENSE). You are free to use, copy, clone, fork, modify, share and distribute it, including for commercial use, as long as you keep the copyright and license notice.
