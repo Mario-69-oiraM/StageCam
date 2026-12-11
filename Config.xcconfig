@@ -1,6 +1,13 @@
-// Edit these two values before running `xcodegen generate`.
-// Your 10-character Team ID: developer.apple.com → Account → Membership details.
-DEVELOPMENT_TEAM = VK2P7ZX9HN
-// A reverse-DNS prefix you own. The app becomes <prefix>.StageCam and the
-// camera extension <prefix>.StageCam.CameraExtension.
-BUNDLE_ID_PREFIX = au.id.nel
+// Shared build settings. Do not put personal values in this file; it is committed.
+//
+// Your signing values go in Local.xcconfig (git ignores it). Create it with:
+//   DEVELOPMENT_TEAM=<your Team ID> BUNDLE_ID_PREFIX=<reverse-DNS prefix> Scripts/configure.sh
+// or copy Local.xcconfig.example to Local.xcconfig and edit it.
+//
+// DEVELOPMENT_TEAM  Your 10-character Team ID: developer.apple.com → Account → Membership details.
+// BUNDLE_ID_PREFIX  A reverse-DNS prefix you own. The app becomes <prefix>.StageCam and the
+//                   camera extension <prefix>.StageCam.CameraExtension.
+//
+// For command-line builds you can also pass them directly:
+//   xcodebuild DEVELOPMENT_TEAM="$DEVELOPMENT_TEAM" BUNDLE_ID_PREFIX="$BUNDLE_ID_PREFIX" ...
+#include? "Local.xcconfig"

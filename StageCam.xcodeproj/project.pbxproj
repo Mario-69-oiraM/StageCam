@@ -199,11 +199,9 @@
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					0029C1AA7694CE2C51ACE213 = {
-						DevelopmentTeam = VK2P7ZX9HN;
 						ProvisioningStyle = Automatic;
 					};
 					6B16912CD740CCF05E6B6907 = {
-						DevelopmentTeam = VK2P7ZX9HN;
 						ProvisioningStyle = Automatic;
 					};
 				};

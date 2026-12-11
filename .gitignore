@@ -10,3 +10,6 @@ Windows/build/
 Windows/out/
 .vs/
 dist/
+
+# Personal signing values (see Config.xcconfig)
+Local.xcconfig
