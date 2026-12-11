@@ -25,7 +25,11 @@ A macOS virtual camera, similar to OBS Virtual Camera. It takes your webcam, rep
 
 ## Build and install
 
-1. Edit `Config.xcconfig`. Set `DEVELOPMENT_TEAM` to your Team ID and `BUNDLE_ID_PREFIX` to a reverse-DNS prefix you own.
+1. Set your signing values. They go in `Local.xcconfig`, which git ignores, so they never reach the repository:
+   ```sh
+   DEVELOPMENT_TEAM=ABCDE12345 BUNDLE_ID_PREFIX=com.example Scripts/configure.sh
+   ```
+   `DEVELOPMENT_TEAM` is your 10-character Team ID. `BUNDLE_ID_PREFIX` is a reverse-DNS prefix you own. You can also copy `Local.xcconfig.example` to `Local.xcconfig` and edit it.
 2. Generate the project and open it:
    ```sh
    cd StageCam
